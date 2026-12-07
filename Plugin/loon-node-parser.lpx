@@ -25,10 +25,7 @@ in = input,"",tag=保留节点,desc=关键字；支持多个，英文逗号隔�
 out = input,"",tag=删除节点,desc=关键字；支持多个，英文逗号隔开；区分大小写
 gpt = switch,false,tag=GPT检测,desc=api暂时有问题，处理不了节点传入，暂时失效功能
 timeout = input,"10",tag=脚本超时时间,desc=节点太多需延长时间，具体自测；单位为s
-enabled = switch,true,tag=脚本开关
-enabled2 = switch,false,tag=旧格式脚本开关,desc= 不支持新版脚本格式的关掉上面开关，启用这个
 
 [Script]
-generic then script("https://raw.githubusercontent.com/fishdown/Ggsddu/refs/heads/master/Js/loon-node-parser.js", {${node}, ${ua}, ${emoji}, ${twemoji}, ${delemoji}, ${front}, ${behind}, ${del}, ${replace}, ${in}, ${out}, ${gpt}}) with tag="NodeParser", img_url="https://raw.githubusercontent.com/Loon0x00/Loon0x00.github.io/main/static/img/loon.png",timeout=${timeout},enable=${enabled}
+generic then script("https://raw.githubusercontent.com/fishdown/Ggsddu/refs/heads/master/Js/loon-node-parser.js", {${node}, ${ua}, ${emoji}, ${twemoji}, ${delemoji}, ${front}, ${behind}, ${del}, ${replace}, ${in}, ${out}, ${gpt}}) with tag="NodeParser", img_url="https://raw.githubusercontent.com/Loon0x00/Loon0x00.github.io/main/static/img/loon.png",timeout=${timeout}
 
-generic script-path=https://raw.githubusercontent.com/fishdown/Ggsddu/refs/heads/master/Js/loon-node-parser.js,img-url=https://raw.githubusercontent.com/Loon0x00/Loon0x00.github.io/main/static/img/loon.png,timeout={timeout},enable={enabled2}, tag=NodeParser, argument=[{node},{ua},{emoji},{twemoji},{delemoji},{front},{behind},{del},{replace},{in},{out},{gpt}]
